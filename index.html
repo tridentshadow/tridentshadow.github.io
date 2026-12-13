@@ -530,13 +530,16 @@ You can learn more about Ishtaya and his work at <a href="https://ishtaya.org">i
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
             <script>
+let alertTriggered = false;
 
-				window.addEventListener('scroll', function() {
-    if (window.scrollY >= 1500) {
+window.addEventListener('scroll', function() {
+    if (!alertTriggered && window.scrollY >= 1500) {
+        alertTriggered = true;
         alert('You have reached the scroll point!');
 		fbq('track', 'PageView');
     }
 });
+
 			</script>
 
 
