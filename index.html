@@ -535,7 +535,7 @@ let alertTriggered = false;
 window.addEventListener('scroll', function() {
     if (!alertTriggered && window.scrollY >= 2222) {
         alertTriggered = true;
-		fbq('track', 'PageView');
+		fbq('trackCustom', 'Scroll1500');
     }
 });
 
