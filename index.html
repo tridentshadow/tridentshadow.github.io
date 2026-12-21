@@ -531,15 +531,27 @@ You can learn more about Ishtaya and his work at <a href="https://ishtaya.org">i
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
             <script>
-let alertTriggered = false;
+// let alertTriggered = false;
+//
+// window.addEventListener('scroll', function() {
+//    if (!alertTriggered && window.scrollY >= 2222) {
+//        alertTriggered = true;
+//		fbq('trackCustom', 'Scroll1500');
+//   }
+// });
+const params = new URLSearchParams(window.location.search);
+const fromFacebookAd = params.has('fbclid');
 
-window.addEventListener('scroll', function() {
-    if (!alertTriggered && window.scrollY >= 2222) {
-        alertTriggered = true;
-		fbq('trackCustom', 'Scroll1500');
+if (fromFacebookAd) {
+    function trackScroll() {
+        if (window.scrollY >= 2222) {
+            fbq('trackCustom', 'Scroll1500');
+            window.removeEventListener('scroll', trackScroll);
+        }
     }
-});
 
+    window.addEventListener('scroll', trackScroll);
+}
 			</script>
 
 
